@@ -1,13 +1,18 @@
 package com.ren.biqiye
 
 /** 更新日志：每发一版，在最前面加一条。 */
-const val CURRENT_VERSION = "v0.4.2.5"
+const val CURRENT_VERSION = "v0.4.2.6"
 
 data class Release(val version: String, val date: String, val points: List<String>)
 
 val RELEASES: List<Release> = listOf(
     Release(
-        CURRENT_VERSION, "12-15", listOf(
+        CURRENT_VERSION, "12-16", listOf(
+            "「小」的 γ 按母语者确认的写法定版：在 ᠪᠠᠭ 词尾拱形基础上，斜下方加两点（两点靠近、离拱远一点），再接分写的 ᠠ 下行形；两点和拱都用 Noto 自己的部件，粗细尺度一致"
+        )
+    ),
+    Release(
+        "v0.4.2.5", "12-15", listOf(
             "γ 回到拱形：后接 MVS 时保留 Noto 那个小拱形，把两个点按拱宽摆在拱底下（放大 1.25，间距拉到两端），字宽 600 留空隙",
             "拱形后面那个 ᠠ 换成孤立形（前面带一个勾），和纸面一致；上一版用的 π 形和竖钩形都不对",
             "字体里一共三种拱形：u182D.isoV2 是纯拱、u182D.medV3 是 MVS 用的拱、u182D.medV2 是带腿的拱，现在用的是 medV3 这一种"

@@ -14,8 +14,8 @@ android {
         // 版本号规则 v大.功能.bug.UI → versionCode = 大×1000 + 功能×100 + bug×10 + UI
         // v0.1.1.2 用的是旧式 大×100+功能×10+bug×10+UI=22；0.2 若沿用会算成 20 比 22 小，装不上覆盖，
         // 所以从 v0.2.0.0 起改用 大×1000+功能×100+bug×10+UI（200）。
-        versionCode = 0 * 1000 + 4 * 100 + 2 * 10 + 5
-        versionName = "v0.4.2.5"
+        versionCode = 0 * 1000 + 4 * 100 + 2 * 10 + 6
+        versionName = "v0.4.2.6"
     }
 
     signingConfigs {
