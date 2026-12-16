@@ -27,9 +27,16 @@ object WordFreq {
         return v
     }
 
+    fun recent(word:String) = prefs?.getLong("t_"+word,0L) ?: 0L
+
+    fun clear(c:Context) {
+        cache.clear()
+        c.getSharedPreferences(FILE,0).edit().clear().apply()
+    }
+
     fun bump(word: String) {
         val next = count(word) + 1
         cache[word] = next
-        prefs?.edit()?.putInt(PREFIX + word, next)?.apply()
+        prefs?.edit()?.putInt(PREFIX + word, next)?.putLong("t_"+word,System.currentTimeMillis())?.apply()
     }
 }

@@ -1,0 +1,16 @@
+<resources>
+    <color name="paper">#101D27</color>
+    <color name="ink">#E4F4FF</color>
+    <color name="ink_soft">#ABC8D9</color>
+    <color name="accent">#93DAFF</color>
+    <color name="card_bg">#192B38</color>
+    <color name="kb_bg">#122331</color>
+    <color name="kb_key">#243B4B</color>
+    <color name="kb_key_pressed">#356588</color>
+    <color name="kb_text">#E4F4FF</color>
+    <color name="kb_placeholder">#ACC9DE</color>
+    <color name="kb_tile">#345062</color>
+    <color name="kb_enter">#21688B</color>
+    <color name="ice">#245473</color>
+    <bool name="lightBars">false</bool>
+</resources>

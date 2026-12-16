@@ -17,7 +17,7 @@ object KbPrefs {
     const val HEIGHT_STEP = 20
     const val HEIGHT_DEFAULT = 340
 
-    const val SCALE_MIN = 100
+    const val SCALE_MIN = 75
     const val SCALE_MAX = 160
     const val SCALE_STEP = 5
     const val SCALE_DEFAULT = 115
@@ -28,7 +28,7 @@ object KbPrefs {
     fun scalePct(context: Context): Int =
         prefs(context).getInt(KEY_SCALE, SCALE_DEFAULT).coerceIn(SCALE_MIN, SCALE_MAX)
 
-    /** 1.00 ~ 1.60 */
+    /** 0.75 ~ 1.60 */
     fun fontScale(context: Context): Float = scalePct(context) / 100f
 
     fun saveHeight(context: Context, dp: Int) {

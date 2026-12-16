@@ -9,26 +9,24 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".MainActivity"
+            android:name=".WriteActivity"
             android:exported="true"
             android:label="@string/app_name"
-            android:windowSoftInputMode="adjustResize">
+            android:windowSoftInputMode="adjustResize|stateAlwaysVisible">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <activity android:name=".PrivacyActivity" android:exported="false" />
+        <activity android:name=".LicenseActivity" android:exported="false" />
         <activity
             android:name=".SelfCheckActivity"
             android:exported="false"
             android:label="@string/self_check_title"
             android:windowSoftInputMode="adjustResize" />
 
-        <activity
-            android:name=".TuneActivity"
-            android:exported="false"
-            android:label="布局和显示" />
 
         <activity
             android:name=".ChangelogActivity"
@@ -36,9 +34,9 @@
             android:label="更新日志" />
 
         <activity
-            android:name=".WriteActivity"
-            android:exported="false"
-            android:label="书写"
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="Biqiye 设置"
             android:theme="@style/AppTheme"
             android:windowSoftInputMode="adjustResize" />
 

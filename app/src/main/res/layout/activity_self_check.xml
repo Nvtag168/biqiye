@@ -73,7 +73,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="#FFFFFF"
+            android:background="@color/paper"
             android:padding="18dp"
             android:textColor="@color/ink"
             android:textSize="40sp" />
@@ -83,7 +83,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:lineSpacingExtra="3dp"
-            android:text="样例字符串取自交接文档验收条款（mongol），未新增任何自行编写的单词或拼写。"
+            android:text="样例字符串取自交接文档验收条款（mongol）；下方标签写的是蒙科立键序，不是拉丁转写。"
             android:textColor="@color/ink_soft"
             android:textSize="12sp" />
 

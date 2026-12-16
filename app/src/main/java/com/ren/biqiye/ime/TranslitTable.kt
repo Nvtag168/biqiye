@@ -23,13 +23,6 @@ data class TranslitEntry(
     } else {
         null
     }
-
-    /** 辅音键的默认元音，例如 b → ᠠ、k → ᠢ、f → ᠦ᠋。 */
-    val tailText: String = buildString { tail.forEach { appendCodePoint(it) } }
-
-    /** 元音键：按下后直接替换掉上一个辅音键的默认元音。 */
-    val isVowel: Boolean =
-        kind == "vowel" || (codepoints.size == 1 && codepoints[0] in 0x1820..0x1827)
 }
 
 /**
@@ -39,24 +32,6 @@ data class TranslitEntry(
 class TranslitTable private constructor(private val entries: Map<String, TranslitEntry>) {
 
     fun entryFor(latin: String): TranslitEntry? = entries[latin]
-
-    /** 在缓冲里找最长的、可以直接上屏的后缀（支持将来出现多字母组合）。 */
-    fun longestCommittedSuffix(buffer: CharSequence, maxLen: Int = 4): TranslitEntry? {
-        var len = minOf(maxLen, buffer.length)
-        while (len >= 1) {
-            val suffix = buffer.subSequence(buffer.length - len, buffer.length).toString()
-            val entry = entries[suffix]
-            if (entry?.committedText != null) return entry
-            len--
-        }
-        return null
-    }
-
-    /** 该键是否有映射项但尚未验证 —— 有则在键面上显示 ─ 占位。 */
-    fun needsPlaceholder(latin: Char): Boolean {
-        val entry = entries[latin.toString()] ?: return false
-        return entry.committedText == null
-    }
 
     val size: Int get() = entries.size
 
@@ -113,11 +88,5 @@ class TranslitTable private constructor(private val entries: Map<String, Transli
                 null
             }
         }
-
-        fun describeCodePoint(value: Int): String =
-            "U+" + value.toString(16).uppercase().padStart(4, '0')
-
-        /** 码位是否落在蒙古文区 U+1800–U+18AF。 */
-        fun isMongolian(value: Int): Boolean = value in 0x1800..0x18AF
     }
 }

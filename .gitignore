@@ -19,3 +19,29 @@ _backup_*/
 
 # 大体积对照截图（关键图在 docs/ 里）
 tmp_cmp/
+
+# 临时工作目录（探针脚本、中间字体、对照截图）
+tmp_hand/
+tmp_v026/
+# Developer-only signing, backups, temporary screenshots
+signing.local
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.bundle
+*.apk
+*.aab
+*.local.properties
+*signing*.properties
+keystore.properties
+key.properties
+.env
+.env.*
+/tmp_*
+/shots/*
+!/shots/final900.png
+!/shots/chinese9.png
+!/shots/size900-crop.png
+/docs/HANDOFF-CODEX.md

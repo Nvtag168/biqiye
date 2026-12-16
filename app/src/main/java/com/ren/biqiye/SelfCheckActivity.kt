@@ -15,16 +15,17 @@ import android.widget.TextView
  * 样例字符串的码位取自交接文档的验收条款（mongol → ᠮᠣᠩᠭᠣᠯ），
  * 这里只做字形渲染检查，不参与输入映射。
  */
-class SelfCheckActivity : Activity() {
+class SelfCheckActivity : IceActivity() {
 
     private val sampleCodePoints = intArrayOf(0x182E, 0x1823, 0x1829, 0x182D, 0x1823, 0x182F)
 
-    /** 整词样例：只放已经用键序自检验证过的四个词，孤立单字不显示（会变形，看着像乱码）。 */
+    /** 整词样例：只放已经用键序自检验证过的四个词，孤立单字不显示（会变形，看着像乱码）。
+     *  标签是**蒙科立键序**（按物理键写），不是拉丁转写：mongol = m c N g c l、biqiye = b i q i y e。 */
     private val wordSamples: List<Pair<String, String>> = listOf(
-        "mongol" to codePoints(0x182E, 0x1823, 0x1829, 0x182D, 0x1823, 0x182F),
-        "biqiye" to codePoints(0x182A, 0x1822, 0x1834, 0x1822, 0x1836, 0x1821),
-        "bayan" to codePoints(0x182A, 0x1820, 0x1836, 0x1820, 0x1828),
-        "sain" to codePoints(0x1830, 0x1820, 0x1822, 0x1828)
+        "m c N g c l" to codePoints(0x182E, 0x1823, 0x1829, 0x182D, 0x1823, 0x182F),
+        "b i q i y e" to codePoints(0x182A, 0x1822, 0x1834, 0x1822, 0x1836, 0x1821),
+        "b a y a n" to codePoints(0x182A, 0x1820, 0x1836, 0x1820, 0x1828),
+        "s a i n" to codePoints(0x1830, 0x1820, 0x1822, 0x1828)
     )
 
     private fun codePoints(vararg cps: Int): String = buildString {
@@ -34,8 +35,10 @@ class SelfCheckActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_self_check)
+        findViewById<android.view.ViewGroup>(android.R.id.content).fitsSystemWindows=true
 
-        val fontAsset = com.ren.biqiye.ime.MongolFont.ASSET
+        val brush=options().getBoolean("brush",true)
+        val fontAsset=if(brush)com.ren.biqiye.ime.MongolFont.BRUSH else com.ren.biqiye.ime.MongolFont.ASSET
         val sample = buildString { sampleCodePoints.forEach { appendCodePoint(it) } }
 
         var typeface: Typeface? = null
@@ -48,7 +51,9 @@ class SelfCheckActivity : Activity() {
         val tf = typeface
 
         findViewById<TextView>(R.id.fontName).text =
-            "字体：Biqiye Sans Regular（由 Noto Sans Mongolian 派生，SIL OFL 1.1）"
+            (if(brush)"Biqiye Brush 1.0" else "Noto Sans Mongolian 3.103")+" · SIL OFL 1.1\n" +
+                "资产：$fontAsset\n" +
+                "轻点「分隔」即可手动插入 MVS。"
 
         val fontState = findViewById<TextView>(R.id.fontState)
         val sampleText = findViewById<TextView>(R.id.sampleText)
@@ -56,11 +61,11 @@ class SelfCheckActivity : Activity() {
 
         if (tf != null) {
             fontState.text = "加载：成功 · 已用内置字体渲染下方样例（未使用系统字体）"
-            fontState.setTextColor(Color.rgb(0x2E, 0x6B, 0x3A))
+            fontState.setTextColor(getColor(R.color.ink))
             sampleText.typeface = tf
         } else {
             fontState.text = "加载：失败 → ${error ?: "未知错误"}"
-            fontState.setTextColor(Color.rgb(0xB0, 0x2A, 0x1E))
+            fontState.setTextColor(getColor(R.color.ink))
         }
 
         val size = runCatching { assets.openFd(fontAsset).use { it.length } }.getOrNull()
@@ -69,8 +74,13 @@ class SelfCheckActivity : Activity() {
 
         val row = findViewById<LinearLayout>(R.id.wordList)
         row.removeAllViews()
-        wordSamples.forEach { (latin, word) ->
-            row.addView(buildWordRow(latin, word, tf))
+        row.addView(label("Y 分写",14))
+        row.addView(label("ᠪᠡᠶ᠎ᠡ    ᠠᠶ᠎ᠠ    ᠠᠪᠢᠶ᠎ᠠ",31).apply{
+            this.typeface=tf
+            setPadding(0,dp(6),0,dp(14))
+        })
+        wordSamples.forEach { (keys, word) ->
+            row.addView(buildWordRow(keys, word, tf))
         }
 
         findViewById<TextView>(R.id.systemHint).text = systemHintText(sample)
@@ -78,7 +88,7 @@ class SelfCheckActivity : Activity() {
         findViewById<Button>(R.id.btnBack).setOnClickListener { finish() }
     }
 
-    private fun buildWordRow(latin: String, word: String, typeface: Typeface?): LinearLayout {
+    private fun buildWordRow(keys: String, word: String, typeface: Typeface?): LinearLayout {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -88,19 +98,19 @@ class SelfCheckActivity : Activity() {
             text = word
             textSize = 30f
             this.typeface = typeface
-            setTextColor(Color.rgb(0x24, 0x1F, 0x1B))
+            setTextColor(getColor(R.color.ink))
         })
-        val hasGlyph = paintFor(typeface).hasGlyph(word)
+        val hasGlyph = word.filter{it.code>=0x1820}.all{paintFor(typeface).hasGlyph(it.toString())}
         row.addView(TextView(this).apply {
-            text = "  $latin · " + (if (hasGlyph) "有字形" else "缺字形")
+            text = "  键序 $keys · " + (if (hasGlyph) "有字形" else "缺字形")
             textSize = 11f
-            setTextColor(if (hasGlyph) Color.rgb(0x2E, 0x6B, 0x3A) else Color.rgb(0xB0, 0x2A, 0x1E))
+            setTextColor(if (hasGlyph) getColor(R.color.ink) else getColor(R.color.ink))
         })
         return row
     }
 
     private fun systemHintText(sample: String): String {
-        val systemHasGlyph = paintFor(null).hasGlyph(sample)
+        val systemHasGlyph = sample.filter{it.code>=0x1820}.all{paintFor(null).hasGlyph(it.toString())}
         val head = if (systemHasGlyph) {
             "系统字体：含蒙古文字形，上屏后应能连写显示。"
         } else {
@@ -116,4 +126,3 @@ class SelfCheckActivity : Activity() {
 
     private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
-
