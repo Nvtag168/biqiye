@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SelfCheckActivity"
+            android:exported="false"
+            android:label="@string/self_check_title"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".TuneActivity"
+            android:exported="false"
+            android:label="布局和显示" />
+
+        <activity
+            android:name=".ChangelogActivity"
+            android:exported="false"
+            android:label="更新日志" />
+
+        <activity
+            android:name=".WriteActivity"
+            android:exported="false"
+            android:label="书写"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- 键盘：InputMethodService，键盘界面是 service 内的视图，不是 Activity -->
+        <service
+            android:name=".ime.BiqiyeImeService"
+            android:exported="true"
+            android:label="@string/ime_name"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data
+                android:name="android.view.im"
+                android:resource="@xml/method" />
+        </service>
+
+    </application>
+
+</manifest>

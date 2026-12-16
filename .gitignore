@@ -1,0 +1,21 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# 构建产物与归档包
+release/
+
+# 一次性调试脚本（根目录 tmp_*.py 是临时探针，不属于工程）
+/tmp_*.py
+
+# 备份与签名
+_backup_*/
+*.keystore
+
+# 大体积对照截图（关键图在 docs/ 里）
+tmp_cmp/

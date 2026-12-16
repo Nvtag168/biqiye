@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#F4FAF9</color>
+    <color name="ink">#16211F</color>
+    <color name="ink_soft">#7A8A86</color>
+    <color name="accent">#10A37F</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="brand_teal">#10A37F</color>
+    <color name="kb_bg">#1C1B1A</color>
+    <color name="kb_key">#4A4744</color>
+    <color name="kb_key_pressed">#6A655F</color>
+    <color name="kb_text">#F5F1EC</color>
+    <color name="kb_placeholder">#8A7F72</color>
+    <color name="kb_tile">#2C2724</color>
+    <color name="kb_enter">#7E6BE0</color>
+</resources>
